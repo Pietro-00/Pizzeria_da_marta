@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria da Marta</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff8ef;
+      color: #333;
+    }
+
+    header {
+      background: #b22222;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin: 0;
+    }
+
+    nav {
+      background: #842020;
+      text-align: center;
+      padding: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: #ffe0b2;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #b22222;
+      color: white;
+      padding: 15px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #821818;
+    }
+
+    section {
+      padding: 45px 20px;
+      text-align: center;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px #ddd;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #842020;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🍕 Pizzeria da Marta</h1>
+    <p>La vera pizza italiana, per ogni occasione!</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#eventi">Feste ed eventi</a>
+    <a href="#preventivo">Preventivi</a>
+  </nav>
+
+  <div class="hero" id="home">
+    <h2>Benvenuti alla Pizzeria da Marta!</h2>
+    <p>
+      Pizza, tradizione e tanto divertimento.
+      Organizziamo feste ed eventi speciali!
+    </p>
+
+    <a href="contatti.html" class="btn">
+  Richiedi preventivo
+</a>  </div>
+
+  <section id="eventi">
+    <h2>🎉 Organizziamo il tuo evento!</h2>
+
+    <p>
+      Compleanni, feste private, cene aziendali
+      e occasioni speciali.
+    </p>
+
+    <p>
+      Contattaci per ricevere un preventivo
+      personalizzato.
+    </p>
+  </section>
+
+  <section id="preventivo">
+    <h2>📋 Richiedi un preventivo</h2>
+
+    <div class="form-container">
+
+      <form id="moduloPreventivo">
+
+        <label for="nome">Nome e cognome</label>
+        <input type="text" id="nome" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="data">Data dell'evento</label>
+        <input type="date" id="data" required>
+
+        <label for="persone">Numero di invitati</label>
+        <input type="number" id="persone" min="1" required>
+
+        <label for="messaggio">Dettagli dell'evento</label>
+        <textarea id="messaggio" rows="4"
+          placeholder="Descrivi la tua festa..."></textarea>
+
+        <button type="submit" class="btn">
+          Invia richiesta
+        </button>
+
+      </form>
+
+      <p id="risultato" role="status"></p>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© Pizzeria da Marta - Tutti i diritti riservati</p>
+  </footer>
+
+  <script>
+    document.getElementById("moduloPreventivo")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        document.getElementById("risultato").textContent =
+          "Richiesta compilata! Questa è una demo: " +
+          "i dati non sono ancora stati inviati.";
+
+      });
+  </script>
+
+</body>
+</html>
