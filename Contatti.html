@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti - Pizzeria da Marta</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8ef;
+      margin: 0;
+      text-align: center;
+    }
+
+    header {
+      background: #b22222;
+      color: white;
+      padding: 30px;
+    }
+
+    .contenitore {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #ddd;
+    }
+
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    button {
+      background: #b22222;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    a {
+      color: #b22222;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🍕 Pizzeria da Marta</h1>
+    <p>Contatti e preventivi</p>
+  </header>
+
+  <div class="contenitore">
+
+    <h2>🎉 Richiedi un preventivo</h2>
+
+    <p>Organizza la tua festa con noi!</p>
+
+    <form id="moduloPreventivo">
+
+      <label for="nome">Nome e cognome</label>
+      <input type="text" id="nome" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="data">Data dell'evento</label>
+      <input type="date" id="data" required>
+
+      <label for="persone">Numero di invitati</label>
+      <input type="number" id="persone" min="1" required>
+
+      <label for="messaggio">Descrivi il tuo evento</label>
+      <textarea id="messaggio" rows="4"></textarea>
+
+      <button type="submit">Invia richiesta</button>
+
+    </form>
+
+    <p id="risultato" role="status"></p>
+
+    <br>
+
+    <a href="index.html">← Torna alla Home</a>
+
+  </div>
+
+  <script>
+    document.getElementById("moduloPreventivo")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        document.getElementById("risultato").textContent =
+          "Modulo compilato correttamente! " +
+          "Questa è una demo: nessuna richiesta è stata inviata.";
+
+      });
+  </script>
+
+</body>
+</html>
